@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>等壓線 Isobar · 天氣圖工作室</title>
+<meta name="description" content="探索全球天氣圖，疊加等壓線、風場和溫度，製作高空圖與單點剖面，認識澳門及各地的氣候。">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css">
+<link rel="preload" href="data/gfs-0.bin" as="fetch" crossorigin>
+<script defer src="lib/d3.min.js"></script><script defer src="lib/topojson-client.min.js"></script>
+<script defer src="lib/icons.js"></script><script defer src="model.js"></script><script defer src="atlas.js"></script><script defer src="studio.js"></script><script defer src="analysis.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img width="40" height="40" src="mark.svg" alt=""><div>等壓線<small>ISOBAR</small></div></div>
+ <nav id="pages"></nav>
+ <div class="actions" id="actions"></div>
+</header>
+<main id="studio">
+ <aside id="aside">
+  <div id="tabs"></div><div id="tools"></div>
+ </aside>
+ <div id="backdrop" data-do="closeSide"></div>
+ <section id="workspace">
+  <div id="ribbon"></div>
+  <div id="maps">
+   <div id="panels"></div>
+   <div id="zoom"></div>
+   <div id="legend"></div>
+   <div id="point" hidden></div>
+   <div id="drawingHint" hidden></div>
+   <div id="mobileData"></div>
+  </div>
+  <div id="timeline"></div>
+  <div id="mobiletools"></div>
+ </section>
+</main>
+<section id="analysis" hidden></section>
+<dialog id="box"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="busy" hidden><span></span><label></label><button data-do="cancel" title="取消" aria-label="取消">×</button></div>
+<input type="file" id="importer" accept=".json,application/json" hidden>
+<noscript>請啟用 JavaScript 以使用互動天氣圖。</noscript>
+</body></html>
